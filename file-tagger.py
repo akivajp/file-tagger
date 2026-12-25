@@ -178,6 +178,7 @@ def get_file_tag(
         rel.file_id = file.id
         rel.tag_id = tag.id
         tag.num_files += 1
+        session.add(instance=rel)
         session.add(instance=tag)
         session.commit()
         increment(counters, 'new file-tags')
